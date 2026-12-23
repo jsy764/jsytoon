@@ -1,0 +1,114 @@
+a{
+    text-decoration: none;
+    color: black;
+}
+
+.login{
+    font-size: 16px;
+    margin-right: 20px;
+    border: 1px solid #ccc;
+    padding: 5px;
+    border-radius: 8px;
+    background-color: black;
+    color: white;
+}
+
+.logout{
+    font-size: 16px;
+    margin-right: 20px;
+    border: 1px solid #ccc;
+    padding: 5px;
+    border-radius: 8px;
+    background-color: black;
+    color: white;
+}
+
+.signUp{
+    font-size: 16px;
+    margin-right: 20px;
+    border: 1px solid #ccc;
+    padding: 5px;
+    border-radius: 8px;
+    background-color: hotpink;
+    color: white;
+}
+
+.myPage{
+    font-size: 16px;
+    margin-right: 50px;
+    border: 1px solid #ccc;
+    padding: 5px;
+    border-radius: 8px;
+    background-color: #F5F5F5;
+}
+
+footer ul{
+    list-style: none;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+
+p{
+    color: gray;
+    font-size: 14px;
+    display: flex;
+    justify-content: center;
+}
+
+.loginForm{
+    width: 600px;
+    height: 300px;
+    margin: 30px auto;
+    border: 1px solid #ccc;
+    padding: 20px;
+}
+
+.id{
+    font-size: 20px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.password{
+    font-size: 20px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+input[type="text"]{
+    width: 590px;
+    height: 30px;
+    border-radius: 8px;
+}
+
+input[type="password"]{
+    width: 590px;
+    height: 30px;
+    border-radius: 8px;
+}
+
+.buttons{
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.back{
+    border: 1px solid #ccc;
+    width: 100px;
+    height: 30px;
+    text-align: center;
+    padding: 5px;
+    border-radius: 8px;
+    background-color: hotpink;
+    color: white;
+}
+
+button[type="submit"]{
+    width: 100px;
+    height: 40px;
+    border-radius: 8px;
+    cursor: pointer;
+}

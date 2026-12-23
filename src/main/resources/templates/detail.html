@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="/detail.css">
+</head>
+<body>
+<header>
+    <h2>
+        <a style="margin-left: 20px;" href="/">JSYTOON</a>
+        <span style="float: right;">
+                <th:block sec:authorize="isAnonymous()">
+                    <a class="login" href="/login/">로그인</a>
+                </th:block>
+                <th:block sec:authorize="isAuthenticated()">
+                    <span style="margin-right: 20px;" sec:authentication="name"></span>
+                    <a class="logout" href="/logout/">로그아웃</a>
+                </th:block>
+                <a class="signUp" href="/signUp/">회원가입</a>
+                <a class="myPage" href="/myPage/">마이페이지</a>
+            </span>
+    </h2>
+    <hr>
+    <h3 style="display: flex; justify-content: center; position: relative">
+        <th:block th:if="${session.role == 'ADMIN'}">
+            <a style="font-size: 20px; margin-top: 20px; position: absolute; left: 40px;" th:href="@{/webtoon/registration}">웹툰 등록하기</a>
+        </th:block>
+        <a style="font-size: 20px; margin: 20px;" href="/entire">요일전체</a>
+        <a style="font-size: 20px; margin: 20px;" href="/monday">월</a>
+        <a style="font-size: 20px; margin: 20px;" href="/tuesday">화</a>
+        <a style="font-size: 20px; margin: 20px;" href="/wednesday">수</a>
+        <a style="font-size: 20px; margin: 20px;" href="/thursday">목</a>
+        <a style="font-size: 20px; margin: 20px;" href="/friday">금</a>
+        <a style="font-size: 20px; margin: 20px;" href="/saturday">토</a>
+        <a style="font-size: 20px; margin: 20px;" href="/sunday">일</a>
+    </h3>
+</header>
+<hr>
+    <div class="entire">
+        <div class="information">
+            <img th:src="@{|/upload/${webtoonDTO.storedFileName}|}">
+            <div class="detail_info">
+                <div class="title" th:text="${webtoonDTO.title}"></div>
+                <div class="author" th:text="${webtoonDTO.Author}"></div>
+                <hr>
+                <div class="content" th:text="${webtoonDTO.content}"></div>
+                <div class="genre">
+                    장르 : <span th:text="${webtoonDTO.genre}"></span>
+                </div>
+            </div>
+        </div>
+        <div class="episode">
+            <h2 style="margin-left: 320px;">회차</h2>
+            <ul style="margin-left: 280px; width: 1280px;">
+                <hr>
+                <li style="margin-top: 20px; margin-bottom: 20px; list-style: none" th:each="episodeDTO: ${episodeDTO}">
+                    <a style="margin-left: 10px; font-size: 20px; margin-right: 10px;" th:href="@{|/episode/detail/${episodeDTO.id}|}" th:text="|${episodeDTO.episodeNumber}회차|"></a>
+                    <span th:text="${episodeDTO.createAt}"></span>
+                    <div style="text-align: right;">
+                        <th:block th:if="${session.login != null}">
+                            <a th:href="@{|/episode/update/${episodeDTO.id}|}"
+                                style="border: 1px solid #ccc; border-radius: 4px; padding: 2px; background-color: black; color: white">수정</a>
+                            <a th:href="@{|/episode/delete/${episodeDTO.id}|}" onclick="return confirm('정말 삭제하시겠습니까?')"
+                                style="margin-right: 20px; margin-left: 10px; border: 1px solid #ccc; border-radius: 4px; padding: 2px;">삭제</a>
+                        </th:block>
+                    </div>
+                    <hr>
+                </li>
+            </ul>
+            <div style="display: flex; justify-content: center; align-items: center; height: 30px; position: relative; margin-bottom: 30px;">
+                <a class="back" href="/">뒤로가기</a>
+                <th:block th:if="${session.role == 'ADMIN'}">
+                    <a class="registration" th:href="@{|/episode/registration/${webtoonDTO.id}|}">회차 등록하기</a>
+                    <div style="position: absolute; right: 300px;">
+                        <a style="border: 1px solid #ccc; border-radius: 4px; padding: 2px; background-color: black; color: white"
+                           th:href="@{|/webtoon/update/${webtoonDTO.id}|}">수정</a>
+                        <a th:href="@{|/webtoon/delete/${webtoonDTO.id}|}" onclick="return confirm('정말 삭제하시겠습니까?')"
+                           style="margin-left: 10px; border: 1px solid #ccc; border-radius: 4px; padding: 2px;">삭제</a>
+                    </div>
+                </th:block>
+            </div>
+        </div>
+    </div>
+<hr>
+<footer>
+    <ul>
+        <li>
+            <a href="/tos">이용약관</a>
+        </li>
+        |
+        <li>
+            <a href="/privacy">개인정보처리방침</a>
+        </li>
+        |
+        <li>
+            <a href="/protection">청소년보호정책</a>
+        </li>
+        |
+        <li>
+            <a href="/customer">고객센터</a>
+        </li>
+        |
+        <li>
+            <a href="https://right.naver.com/">저작권침해신고</a>
+        </li>
+    </ul>
+    <p>JSYTOON 대표 정수영 | 사업자등록번호 19-76060667 | 주소 대전광역시 동구 대전로 479 |
+        고객센터 3413-0529 | 이메일 aa_nen@naver.com</p>
+</footer>
+</body>
+</html>

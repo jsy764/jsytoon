@@ -1,0 +1,159 @@
+a{
+    text-decoration: none;
+    color: black;
+}
+
+.login{
+    font-size: 16px;
+    margin-right: 20px;
+    border: 1px solid #ccc;
+    padding: 5px;
+    border-radius: 8px;
+    background-color: black;
+    color: white;
+}
+
+.logout{
+    font-size: 16px;
+    margin-right: 20px;
+    border: 1px solid #ccc;
+    padding: 5px;
+    border-radius: 8px;
+    background-color: black;
+    color: white;
+}
+
+.signUp{
+    font-size: 16px;
+    margin-right: 20px;
+    border: 1px solid #ccc;
+    padding: 5px;
+    border-radius: 8px;
+    background-color: hotpink;
+    color: white;
+}
+
+.myPage{
+    font-size: 16px;
+    margin-right: 50px;
+    border: 1px solid #ccc;
+    padding: 5px;
+    border-radius: 8px;
+    background-color: #F5F5F5;
+}
+
+footer ul{
+    list-style: none;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+
+p{
+    color: gray;
+    font-size: 14px;
+    display: flex;
+    justify-content: center;
+}
+
+#signUp{
+    width: 1000px;
+    height: 700px;
+    border: 1px solid #ccc;
+    margin: 30px auto;
+    border-radius: 10px;
+    padding: 20px;
+    background-color: antiquewhite;
+}
+
+.signUpForm{
+    width: 800px;
+    height: 550px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: white;
+}
+
+.id{
+    font-size: 20px;
+    margin-top: 20px;
+}
+
+.password{
+    font-size: 20px;
+}
+
+.passwordConfirm{
+    font-size: 20px;
+}
+
+.email{
+    font-size: 20px;
+}
+
+#id{
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+#password{
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+#passwordConfirm{
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+#email{
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+input[type="text"]{
+    width: 790px;
+    height: 30px;
+    padding: 5px;
+    border-radius: 4px;
+}
+
+input[type="password"]{
+    width: 790px;
+    height: 30px;
+    padding: 5px;
+    border-radius: 4px;
+}
+
+input[type="email"]{
+    width: 790px;
+    height: 30px;
+    padding: 5px;
+    border-radius: 4px;
+}
+
+button{
+    margin-top: 20px;
+    width: 100px;
+    height: 50px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.back{
+    border: 1px solid #ccc;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 30px;
+    background-color: hotpink;
+    color: white;
+}
+
+.buttons{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}

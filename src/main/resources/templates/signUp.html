@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="/signUp.css">
+</head>
+<body>
+<header>
+    <h2>
+        <a style="margin-left: 20px;" href="/">JSYTOON</a>
+        <span style="float: right;">
+                <th:block sec:authorize="isAnonymous()">
+                    <a class="login" href="/login/">로그인</a>
+                </th:block>
+                <th:block sec:authorize="isAuthenticated()">
+                    <span style="margin-right: 20px;" sec:authentication="name"></span>
+                    <a class="logout" href="/logout/">로그아웃</a>
+                </th:block>
+                <a class="signUp" href="/signUp/">회원가입</a>
+                <a class="myPage" href="/myPage/">마이페이지</a>
+            </span>
+    </h2>
+    <hr>
+    <h3 style="display: flex; justify-content: center; position: relative">
+        <th:block th:if="${session.role == 'ADMIN'}">
+            <a style="font-size: 20px; margin-top: 20px; position: absolute; left: 40px;" th:href="@{/webtoon/registration}">웹툰 등록하기</a>
+        </th:block>
+        <a style="font-size: 20px; margin: 20px;" href="/entire">요일전체</a>
+        <a style="font-size: 20px; margin: 20px;" href="/monday">월</a>
+        <a style="font-size: 20px; margin: 20px;" href="/tuesday">화</a>
+        <a style="font-size: 20px; margin: 20px;" href="/wednesday">수</a>
+        <a style="font-size: 20px; margin: 20px;" href="/thursday">목</a>
+        <a style="font-size: 20px; margin: 20px;" href="/friday">금</a>
+        <a style="font-size: 20px; margin: 20px;" href="/saturday">토</a>
+        <a style="font-size: 20px; margin: 20px;" href="/sunday">일</a>
+    </h3>
+</header>
+<hr>
+<div id="signUp">
+    <h2>회원가입</h2>
+    <div class="signUpForm">
+        <form id="signUpForm" th:action="@{/signUp/}" th:object="${memberDTO}" method="post">
+            <div class="id">아이디</div> <input type="text" id="id" th:field="*{username}">
+            <div class="password">비밀번호</div> <input type="password" id="password" th:field="*{password}">
+            <div class="passwordConfirm">비밀번호 확인</div><input type="password" id="passwordConfirm">
+            <div class="email">이메일</div><input type="email" id="email" th:field="*{email}">
+            <br>
+            <div class="buttons">
+                <a class="back" th:href="@{/}">뒤로가기</a>
+                <button type="submit">가입하기</button>
+            </div>
+        </form>
+    </div>
+</div>
+<hr>
+<footer>
+    <ul>
+        <li>
+            <a href="/tos">이용약관</a>
+        </li>
+        |
+        <li>
+            <a href="/privacy">개인정보처리방침</a>
+        </li>
+        |
+        <li>
+            <a href="/protection">청소년보호정책</a>
+        </li>
+        |
+        <li>
+            <a href="/customer">고객센터</a>
+        </li>
+        |
+        <li>
+            <a href="https://right.naver.com/">저작권침해신고</a>
+        </li>
+    </ul>
+    <p>JSYTOON 대표 정수영 | 사업자등록번호 19-76060667 | 주소 대전광역시 동구 대전로 479 |
+        고객센터 3413-0529 | 이메일 aa_nen@naver.com</p>
+</footer>
+</body>
+<script>
+    document.getElementById(signUpForm).onsubmit = function(){
+        if(document.getElementById(password).value !== document.getElementById(passwordConfirm).value){
+            alert('비밀번호가 다릅니다.');
+            return false;
+        }
+    }
+</script>
+</html>

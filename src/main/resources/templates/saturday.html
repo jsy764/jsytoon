@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="/saturday.css">
+</head>
+<body>
+<header>
+    <h2>
+        <a style="margin-left: 20px;" href="/">JSYTOON</a>
+        <span style="float: right;">
+                <th:block sec:authorize="isAnonymous()">
+                    <a class="login" href="/login/">로그인</a>
+                </th:block>
+                <th:block sec:authorize="isAuthenticated()">
+                    <span style="margin-right: 20px;" sec:authentication="name"></span>
+                    <a class="logout" href="/logout/">로그아웃</a>
+                </th:block>
+                <a class="signUp" href="/signUp/">회원가입</a>
+                <a class="myPage" href="/myPage/">마이페이지</a>
+            </span>
+    </h2>
+    <hr>
+    <h3 style="display: flex; justify-content: center; position: relative">
+        <th:block th:if="${session.role == 'ADMIN'}">
+            <a style="font-size: 20px; margin-top: 20px; position: absolute; left: 40px;" th:href="@{/webtoon/registration}">웹툰 등록하기</a>
+        </th:block>
+        <a style="font-size: 20px; margin: 20px;" href="/entire">요일전체</a>
+        <a style="font-size: 20px; margin: 20px;" href="/monday">월</a>
+        <a style="font-size: 20px; margin: 20px;" href="/tuesday">화</a>
+        <a style="font-size: 20px; margin: 20px;" href="/wednesday">수</a>
+        <a style="font-size: 20px; margin: 20px;" href="/thursday">목</a>
+        <a style="font-size: 20px; margin: 20px;" href="/friday">금</a>
+        <a style="font-size: 20px; margin: 20px;" href="/saturday">토</a>
+        <a style="font-size: 20px; margin: 20px;" href="/sunday">일</a>
+    </h3>
+</header>
+<hr>
+<main>
+    <div class="saturdayWebtoon">
+        <h2>토요웹툰</h2>
+        <ul>
+            <li th:each="webtoonDTO: ${webtoonDTO}"
+                th:if="${webtoonDTO.day == 'saturday' and webtoonDTO.fileAttached == 1}">
+                <a th:href="@{|/webtoon/${webtoonDTO.id}|}">
+                    <img th:src="@{|/upload/${webtoonDTO.storedFileName}}">
+                    <br>
+                    <span th:text="${webtoonDTO.title}" style="margin-right: 10px; font-size: 28px;"></span>
+                    <span th:text="${webtoonDTO.author}" style="position: relative; top: -5px;"></span>
+                    <div style="margin-bottom: 50px;"></div>
+                </a>
+            </li>
+        </ul>
+    </div>
+</main>
+<hr>
+<footer>
+    <ul>
+        <li>
+            <a href="/tos">이용약관</a>
+        </li>
+        |
+        <li>
+            <a href="/privacy">개인정보처리방침</a>
+        </li>
+        |
+        <li>
+            <a href="/protection">청소년보호정책</a>
+        </li>
+        |
+        <li>
+            <a href="/customer">고객센터</a>
+        </li>
+        |
+        <li>
+            <a href="https://right.naver.com/">저작권침해신고</a>
+        </li>
+    </ul>
+    <p>JSYTOON 대표 정수영 | 사업자등록번호 19-76060667 | 주소 대전광역시 동구 대전로 479 |
+        고객센터 3413-0529 | 이메일 aa_nen@naver.com</p>
+</footer>
+</body>
+</html>

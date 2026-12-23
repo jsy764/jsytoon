@@ -1,0 +1,108 @@
+a{
+    text-decoration: none;
+    color: black;
+}
+
+.login{
+    font-size: 16px;
+    margin-right: 20px;
+    border: 1px solid #ccc;
+    padding: 5px;
+    border-radius: 8px;
+    background-color: black;
+    color: white;
+}
+
+.logout{
+    font-size: 16px;
+    margin-right: 20px;
+    border: 1px solid #ccc;
+    padding: 5px;
+    border-radius: 8px;
+    background-color: black;
+    color: white;
+}
+
+.signUp{
+    font-size: 16px;
+    margin-right: 20px;
+    border: 1px solid #ccc;
+    padding: 5px;
+    border-radius: 8px;
+    background-color: hotpink;
+    color: white;
+}
+
+.myPage{
+    font-size: 16px;
+    margin-right: 50px;
+    border: 1px solid #ccc;
+    padding: 5px;
+    border-radius: 8px;
+    background-color: #F5F5F5;
+}
+
+footer ul{
+    list-style: none;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+
+p{
+    color: gray;
+    font-size: 14px;
+    display: flex;
+    justify-content: center;
+}
+
+img{
+    width: 600px;
+    height: 300px;
+    margin: 20px;
+}
+
+.information{
+    display: flex;
+    justify-content: center;
+}
+
+.detail_info{
+    margin: 20px;
+    margin-left: 50px;
+}
+
+.title{
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.author{
+    font-size: 16px;
+}
+
+.content{
+    margin-bottom: 10px;
+}
+
+.registration{
+    border: 1px solid #ccc;
+    padding-left: 300px;
+    padding-right: 300px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    border-radius: 10px;
+    background-color: black;
+    color: white;
+}
+
+.back{
+    position: absolute;
+    left: 325px;
+    border: 1px solid #ccc;
+    padding: 5px;
+    border-radius: 8px;
+    background-color: hotpink;
+    color: white;
+}

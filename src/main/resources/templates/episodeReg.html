@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="/episodeReg.css">
+</head>
+<body>
+    <div class="registration">
+        <h1 style="width: 700px; text-align: left;">웹툰 등록 화면</h1>
+        <div class="registrationForm">
+            <form th:action="@{/episode/registration/{id}(id=${webtoonDTO.id})}" th:object="${episodeDTO}" method="post" enctype="multipart/form-data">
+                <div style="display: flex; flex-direction: column; position: relative;">
+                    <input type="hidden" th:field="${webtoonDTO.id}">
+                    이미지 등록 <input style="margin: 30px;" type="file" name="images" th:field="*{images}" multiple>
+                    작가의 말 <textarea style="margin: 30px;" th:field="*{authorContent}" placeholder="작가의 말을 작성해주세요"></textarea>
+                    <div style="display: flex; justify-content: end">
+                        <a th:href="@{/webtoon/{id}(id=${webtoonDTO.id})}">뒤로가기</a>
+                        <button type="submit">등록</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

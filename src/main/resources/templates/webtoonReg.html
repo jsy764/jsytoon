@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="/registration.css">
+</head>
+<body>
+<div class="registrationPage">
+    <h2>웹툰 등록 페이지</h2>
+    <div class="registrationForm">
+        <form th:action="@{/webtoon/registration}" th:object="${webtoonDTO}" method="post"
+        enctype="multipart/form-data">
+
+            <div class="title">웹툰 제목</div><br>
+            <input type="text" name="title" th:field="*{title}"><br>
+            <div class="author">웹툰 작가</div><br>
+            <input type="text" name="writer" th:field="*{author}"><br>
+            <div class="day">연재 요일</div><br>
+            <select class="select" th:field="*{day}">
+                <option value="monday">월요일</option>
+                <option value="tuesday">화요일</option>
+                <option value="wednesday">수요일</option>
+                <option value="thursday">목요일</option>
+                <option value="friday">금요일</option>
+                <option value="saturday">토요일</option>
+                <option value="sunday">일요일</option>
+            </select><br>
+            <div class="genre">장르</div><br>
+            <input type="text" name="genre" th:field="*{genre}"><br>
+            <div class="image">썸네일 사진</div><br>
+            <input type="file" name="image" th:field="*{image}"><br>
+            <div class="content">줄거리</div><br>
+            <textarea th:field="*{content}" rows="5" placeholder="작품의 줄거리를 입력하시오"></textarea><br>
+            <div style="position: relative">
+                <a class="back" style="position: absolute; top: 10px;" th:href="@{/}">뒤로가기</a>
+            </div>
+            <div style="display: flex; justify-content: flex-end; margin-right: 10px;">
+                <button class="submit" type="submit">등록</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+</body>
+</html>

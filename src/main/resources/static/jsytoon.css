@@ -1,0 +1,106 @@
+a{
+    text-decoration: none;
+    color: black;
+}
+
+.login{
+    font-size: 16px;
+    margin-right: 20px;
+    border: 1px solid #ccc;
+    padding: 5px;
+    border-radius: 8px;
+    background-color: black;
+    color: white;
+}
+
+.logout{
+    font-size: 16px;
+    margin-right: 20px;
+    border: 1px solid #ccc;
+    padding: 5px;
+    border-radius: 8px;
+    background-color: black;
+    color: white;
+}
+
+.signUp{
+    font-size: 16px;
+    margin-right: 20px;
+    border: 1px solid #ccc;
+    padding: 5px;
+    border-radius: 8px;
+    background-color: hotpink;
+    color: white;
+}
+
+.myPage{
+    font-size: 16px;
+    margin-right: 50px;
+    border: 1px solid #ccc;
+    padding: 5px;
+    border-radius: 8px;
+    background-color: #F5F5F5;
+}
+
+p{
+    color: gray;
+    font-size: 14px;
+    display: flex;
+    justify-content: center;
+}
+
+.entireWebtoon{
+    margin: 40px;
+}
+
+.allWebtoon{
+    display: flex;
+    gap: 70px;
+    justify-content: center;
+}
+
+img{
+    width: 120px;
+    height: 100px;
+}
+.mondayWebtoon, .tuesdayWebtoon, .wednesdayWebtoon, .thursdayWebtoon, .fridayWebtoon, .saturdayWebtoon,
+.sundayWebtoon{
+    border: 1px solid #ccc;
+    padding: 20px;
+}
+
+.allWebtoon ul{
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+}
+
+.allWebtoon li{
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.allWebtoon h4{
+    text-align: center;
+    margin: 15px 0;
+}
+
+.allWebtoon li a{
+    display: block;
+    position: relative;
+    left: -20px;
+}
+
+footer ul{
+    list-style: none;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.allWebtoon li a div{
+    width: 100px;
+    word-break: keep-all;
+    text-align: center;
+}
